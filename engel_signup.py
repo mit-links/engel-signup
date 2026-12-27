@@ -163,11 +163,17 @@ def parse_shift_page(html: str, url: str) -> dict:
     alerts = extract_alerts(soup)
     for level, text in alerts:
         if level == "info":
-            m = re.search(r"(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})", text)
-            if m:
-                unlock_dt = datetime.strptime(
-                    f"{m.group(1)} {m.group(2)}", "%Y-%m-%d %H:%M"
-                ).replace(tzinfo=EVENT_TZ)
+            for pattern, fmt in (
+                (r"(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})", "%Y-%m-%d %H:%M"),
+                (r"(\d{2}\.\d{2}\.\d{4})\s+(\d{2}:\d{2})", "%d.%m.%Y %H:%M"),
+            ):
+                m = re.search(pattern, text)
+                if m:
+                    unlock_dt = datetime.strptime(
+                        f"{m.group(1)} {m.group(2)}", fmt
+                    ).replace(tzinfo=EVENT_TZ)
+                    break
+            if unlock_dt:
                 break
 
     return {
@@ -323,7 +329,9 @@ def submit_signup(
         retryable_phrases = (
             "far future",
             "becomes available",
+            "fernen zukunft",
             "in der zukunft",
+            "kannst dich ab",
             "erst ab",
             "token",
             "csrf",
