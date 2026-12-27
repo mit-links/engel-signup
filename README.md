@@ -6,17 +6,21 @@ Instead of clicking through pages in a browser, it reads the shift's unlock time
 
 ## Prerequisites
 
-- Python 3
-- `requests`
-- `beautifulsoup4`
+- Python 3.10+
 
-Install the Python dependencies if not already present:
+## Install
+
+Create a virtual environment and install dependencies from `requirements.txt`:
 
 ```bash
-pip install requests beautifulsoup4
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-## Setup
+*(If `python3-requests` and `python3-bs4` are already installed system-wide, you can skip the venv and run `python3 engel_signup.py` directly.)*
+
+## Cookie Setup
 
 1. Copy the example cookie file:
    ```bash
@@ -26,7 +30,7 @@ pip install requests beautifulsoup4
 2. Log in to `https://engel.events.ccc.de` in your browser, open DevTools (`Ctrl+Shift+I`), and copy either:
    - the value of the `Cookie:` request header from the **Network** tab, or
    - the value of the `session` cookie from **Application → Cookies → `https://engel.events.ccc.de`**.
-3. Paste it into `cookie.txt` (this file is listed in `.gitignore` and must never be committed).
+3. Paste it into `cookie.txt` (ignored by `.gitignore` — never commit it).
 
 ## Usage
 
