@@ -1,0 +1,3 @@
+# Paste your Engelsystem browser Cookie header (e.g. "session=abc123...")
+# or just the value of the "session" cookie from DevTools -> Application -> Cookies.
+PASTE_YOUR_COOKIE_HERE
